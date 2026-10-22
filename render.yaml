@@ -1,0 +1,46 @@
+# render.yaml — Render Blueprint for SevisBirth.
+#
+# Deploy: push this repo to GitHub/GitLab, then in Render click
+# New -> Blueprint and point it at the repo. Render reads this file and
+# creates the service below automatically.
+#
+# What happens with zero manual configuration:
+#  - APP_SECRET is generated for you (Render's `generateValue: true`).
+#  - Render sets RENDER_EXTERNAL_URL at runtime; SevisBirth's config.js reads
+#    it automatically to work out its own public URL (WEB_ORIGIN, callback
+#    URL, and the bundled mock SevisPass SSO base URL) — no extra env vars
+#    needed for a working public demo.
+#  - PORT is supplied by Render; server.js already reads it.
+#
+# The result: identity verification works end-to-end (against the bundled
+# mock SevisPass — see README "Deploying a public demo"), and registrations
+# persist on Render's disk between requests within the same deploy. Render's
+# filesystem is NOT persistent across deploys/restarts on the free plan — see
+# the README if you need registrations to survive a redeploy.
+services:
+  - type: web
+    name: sevisbirth
+    runtime: node
+    plan: free
+    region: singapore # closest Render region to Papua New Guinea
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_SECRET
+        generateValue: true
+      # Leave these blank to run against the bundled mock SevisPass SSO (a
+      # public demo). Fill them in only once you have real credentials from
+      # DICT/PNGCIR for a genuine SevisPass integration:
+      - key: OIDC4VP_SERVER_URL
+        value: ""
+      - key: CLIENT_ID
+        value: ""
+      - key: CLIENT_SECRET
+        value: ""
+      - key: CALLBACK_URL
+        value: ""
+      - key: PNGCIR_SUBMIT_URL
+        value: ""

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#E8A838">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SevisBirth">
+<meta name="description" content="SevisBirth — birth registration for Community Health Workers in Papua New Guinea">
+<title>SevisBirth</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><span class="logo"><svg viewBox="0 0 640 640" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M248 152C248 112.2 280.2 80 320 80C359.8 80 392 112.2 392 152C392 191.8 359.8 224 320 224C280.2 224 248 191.8 248 152zM135.7 208.5C148.7 190.6 173.7 186.7 191.6 199.7L227.8 226C254.6 245.5 286.9 256 320 256C353.1 256 385.4 245.5 412.2 226L448.4 199.6C466.3 186.6 491.3 190.6 504.3 208.4C517.3 226.2 513.3 251.3 495.5 264.3L459.3 290.7C445.7 300.6 431.2 308.9 416 315.7L416 352L224 352L224 315.7C208.8 309 194.3 300.6 180.7 290.7L144.5 264.3C126.6 251.3 122.7 226.3 135.7 208.4zM225.5 393.3L286.1 446.3L260.1 483.5L284.4 507.8C300 523.4 300 548.7 284.4 564.4C268.8 580.1 243.5 580 227.8 564.4L179.8 516.4C166 502.6 164.1 481 175.2 465.1L225.4 393.3zM354 446.3L414.6 393.3L464.8 465.1C475.9 481 474 502.6 460.3 516.3L412.3 564.3C396.7 579.9 371.4 579.9 355.7 564.3C340 548.7 340.1 523.4 355.7 507.7L380 483.4L354 446.2z"/></svg></span>Sevis<b>Birth</b></div>
+    <div class="sp"></div>
+    <div class="lang" id="lang">
+      <button data-lang="en" class="on">EN</button>
+      <button data-lang="tp">TP</button>
+    </div>
+    <div class="conn" id="conn"><span class="dot" id="connDot"></span><span id="connTxt">Online</span></div>
+  </div>
+  <div class="chw-chip" id="chwChip">
+    <div class="av"><i class="fas fa-user-doctor"></i></div>
+    <div><div class="nm" id="chwName">Health Care Worker</div><div class="rl" id="chwRole">Verified interface</div></div>
+    <button class="switch-user" id="switchUser" data-act="logout" title="Switch user"><i class="fas fa-right-from-bracket"></i></button>
+  </div>
+  <div class="content" id="content">
+    <div class="screen active" id="dash"></div>
+    <div class="screen" id="wizard"></div>
+    <div class="screen" id="certScreen"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

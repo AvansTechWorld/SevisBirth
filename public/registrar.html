@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PNGCIR Registrar</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#0E1116;color:#E8EAED;margin:0;padding:24px}
+.wrap{max-width:820px;margin:0 auto}
+h1{color:#E8A838;font-size:22px;display:flex;align-items:center;gap:10px}
+.sub{color:#9AA0AB;font-size:14px;margin-bottom:22px}
+.card{background:#171B22;border:1px solid #262B34;border-radius:14px;padding:16px 18px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+.card .info{flex:1}
+.card .nm{font-weight:700;font-size:16px}
+.card .meta{color:#9AA0AB;font-size:13px;margin-top:3px}
+.flag{background:#3a1e1a;color:#F08A7A;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;margin-left:8px}
+.btns{display:flex;gap:8px}
+button{font-family:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 15px;cursor:pointer;font-size:14px}
+.ok{background:#1E9E63;color:#fff}.no{background:#2A2F38;color:#E8EAED}
+.empty{color:#6B7280;text-align:center;padding:40px}
+.tag{background:#20242D;color:#9AA0AB;font-size:12px;padding:6px 10px;border-radius:8px;display:inline-block;margin-bottom:18px}
+</style></head>
+<body><div class="wrap">
+<h1><i class="fas fa-building-columns"></i> PNGCIR Registrar</h1>
+<div class="sub">Vetting &amp; approval queue — the registry side. Health workers never see this; they only see the outcome.</div>
+<div class="tag"><i class="fas fa-circle-info"></i> Demo surface · represents the PNGCIR approval step</div>
+<div id="queue"><div class="empty">Loading…</div></div>
+</div>
+<script src="/registrar.js" defer></script>
+</body></html>

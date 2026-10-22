@@ -1,0 +1,21 @@
+{
+  "name": "sevisbirth",
+  "version": "1.0.0",
+  "description": "SevisBirth — offline-first birth registration for Community Health Workers in Papua New Guinea. Zero-dependency Node.js server + installable mobile PWA, SevisPass (OIDC / OIDC4VP) authentication, idempotent sync to PNGCIR.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js",
+    "test": "bash test/mvp.test.sh && bash test/robustness.test.sh"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

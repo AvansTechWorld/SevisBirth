@@ -1,0 +1,8 @@
+node_modules/
+# .env shipped for demo (rotate APP_SECRET in prod)
+data/registrations.json
+data/*.tmp
+logs/*.log
+logs/*.out
+*.pid
+.DS_Store
