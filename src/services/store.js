@@ -32,19 +32,21 @@ function load() {
   }
 }
 
-let writeTimer = null;
 function persist() {
-  // Debounced atomic write: write to temp then rename (rename is atomic on POSIX).
-  clearTimeout(writeTimer);
-  writeTimer = setTimeout(() => {
-    try {
-      const tmp = DB_FILE + '.tmp';
-      fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
-      fs.renameSync(tmp, DB_FILE);
-    } catch (e) {
-      logger.error('[store] persist failed:', e.message);
-    }
-  }, 50);
+  // Atomic write: write to temp then rename (rename is atomic on POSIX).
+  // Synchronous so a crash or restart never loses an accepted registration.
+  try {
+    const tmp = DB_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
+    fs.renameSync(tmp, DB_FILE);
+  } catch (e) {
+    logger.error('[store] persist failed:', e.message);
+  }
+}
+
+// Kept for callers that expect an explicit flush (now a no-op; writes are sync).
+export function flush() {
+  persist();
 }
 
 load();
@@ -94,7 +96,9 @@ export function allRegistrations() {
 export function stats() {
   return {
     total: db.registrations.length,
-    pending: db.registrations.filter((r) => r.status === 'pending').length,
+    pending: db.registrations.filter((r) => r.status === 'submitted' || r.status === 'accepted' || r.status === 'queued' || r.status === 'flagged').length,
+    registered: db.registrations.filter((r) => r.status === 'registered').length,
+    needsAttention: db.registrations.filter((r) => r.status === 'needs_attention').length,
     accepted: db.registrations.filter((r) => r.status === 'accepted').length,
     flagged: db.registrations.filter((r) => r.dedupFlag).length,
   };

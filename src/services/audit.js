@@ -36,6 +36,6 @@ export function audit(action, meta = {}) {
     .update(prevHash + JSON.stringify(entry))
     .digest('hex');
   prevHash = entry.hash;
-  fs.appendFile(AUDIT_FILE, JSON.stringify(entry) + '\n', () => {});
+  try { fs.appendFileSync(AUDIT_FILE, JSON.stringify(entry) + '\n'); } catch (e) { /* best effort */ }
   return entry;
 }

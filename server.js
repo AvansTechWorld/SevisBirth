@@ -2,6 +2,7 @@
 import config, { assertProductionSafety } from './src/config.js';
 import logger from './src/utils/logger.js';
 import { createApp } from './src/app.js';
+import { flush as flushStore } from './src/services/store.js';
 
 assertProductionSafety(logger);
 
@@ -24,6 +25,7 @@ const server = app.listen(config.port, () => {
 // Graceful shutdown so in-flight submits/persists finish.
 function shutdown(signal) {
   logger.info(`${signal} received, shutting down...`);
+  try { flushStore(); } catch (e) { logger.error('flush failed:', String(e)); }
   server.close(() => {
     logger.info('closed. bye.');
     process.exit(0);
